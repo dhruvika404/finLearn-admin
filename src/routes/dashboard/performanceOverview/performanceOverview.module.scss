@@ -1,0 +1,70 @@
+@use "../../../scss/main.scss" as *;
+@use "../../../scss/breakpoints/breakpoints.scss" as *;
+@use "../../../scss/font/font.scss" as *;
+
+.performanceOverview {
+
+  .title {
+    padding: 0 0 24px 0;
+
+    h2 {
+      color: #323232;
+      font-size: 24px;
+      font-style: normal;
+      font-weight: 600;
+      line-height: 100%;
+      text-transform: capitalize;
+      @include font-semibold;
+    }
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+    flex-shrink: 0;
+
+    .griditems {
+      border-radius: 12px;
+      border: 1px solid var(--menu-stroke, #BDBDBD);
+      background: var(--Grey-BG, #F3EEEF);
+      position: relative;
+
+      .icons {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        right: 0;
+
+        img {
+          display: block;
+          max-width: 80px;
+        }
+      }
+
+      .textstyle {
+        padding: 24px;
+
+        p {
+          color: #323232;
+          font-size: 20px;
+          font-style: normal;
+          font-weight: 600;
+          line-height: normal;
+          @include font-semibold;
+          margin: 0 0 10px 0;
+        }
+
+        span {
+          color: #323232;
+          font-size: 35px;
+          font-style: normal;
+          font-weight: 700;
+          line-height: normal;
+          display: block;
+          @include font-bold;
+        }
+      }
+    }
+  }
+}

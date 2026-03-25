@@ -1,0 +1,285 @@
+@use "../../scss/main.scss" as *;
+@use "../../scss/breakpoints/breakpoints.scss" as *;
+@use "../../scss/font/font.scss" as *;
+
+.sidebar {
+  width: 100%;
+  height: 100dvh;
+  border-right: 1px solid #BDBDBD;
+  position: sticky;
+  top: 0;
+
+  .asideLogo {
+    padding: 20px;
+
+    @include respond-to("xl") {
+      padding: 16px;
+    }
+
+    .logo {
+      display: flex;
+      justify-content: center;
+      padding: 0 0 20px 0;
+      border-bottom: 1px solid #BDBDBD;
+
+      img {
+        max-width: 200px;
+        display: block;
+        cursor: pointer;
+      }
+    }
+  }
+
+  .asideBody {
+    padding: 0 20px 20px 20px;
+    height: calc(100dvh - 209px);
+    overflow: auto;
+
+    .menu:last-child {
+      margin: 0;
+    }
+
+    .menu {
+      display: grid;
+      grid-template-columns: 24px 1fr;
+      gap: 16px;
+      align-items: center;
+      padding: 16px 20px;
+      transition: .3s ease-in-out;
+      border: 1px solid #fff;
+      cursor: pointer;
+      margin: 0 0 12px 0;
+      border-radius: 12px;
+      text-decoration: none;
+
+      @include respond-to("xl") {
+        padding: 12px 16px;
+      }
+
+      &:last-child {
+        margin: 0;
+      }
+
+      &.active {
+        border: 1px solid var(--border-light, #BDBDBD);
+        background: var(--sidebar-active-bg, #FFF5F2);
+      }
+
+
+      &:hover {
+        border: 1px solid var(--border-light, #BDBDBD);
+        background: var(--sidebar-active-bg, #FFF5F2);
+      }
+
+      span {
+        display: block;
+        color: #323232;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: normal;
+        @include font-semibold;
+
+        @include respond-to("xl") {
+          font-size: 15px;
+        }
+      }
+    }
+  }
+
+  .asideFooter {
+    padding: 20px;
+    position: relative;
+
+    .profileBox {
+      border-radius: 12px;
+      background: var(--bg-light-grey, #f9f9f9);
+      padding: 12px;
+      position: relative;
+      display: grid;
+      gap: 16px;
+      grid-template-columns: 48px 1fr;
+
+      .profile {
+        width: 48px;
+        height: 48px;
+        background-color: #fff;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .textgrid {
+        display: grid;
+        grid-template-columns: 1fr 24px;
+        gap: 16px;
+        align-items: center;
+
+        .rotate {
+          transform: rotate(180deg);
+          transition: transform 0.3s ease-in-out;
+        }
+
+        svg {
+          cursor: pointer;
+        }
+
+        span {
+          color: #323232;
+          font-size: 16px;
+          font-style: normal;
+          font-weight: 600;
+          line-height: normal;
+          display: block;
+          @include font-semibold;
+
+          @include respond-to("xl") {
+            font-size: 16px;
+          }
+        }
+      }
+
+
+      .profileDropdown {
+        position: fixed;
+        bottom: 55px;
+        left: 20px;
+        background: #fff;
+        border-radius: 8px;
+        min-width: 210px;
+        z-index: 1000;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        transform: translateY(-100%);
+
+        .dropdownItem {
+          padding: 12px 16px;
+          color: #323232;
+          font-size: 14px;
+          cursor: pointer;
+          transition: all 0.2s ease;
+          display: flex;
+          @include font-semibold;
+          align-items: center;
+          gap: 10px;
+
+          .dropdownIcon {
+            width: 16px;
+            height: 16px;
+
+            path {
+              transition: all 0.2s ease;
+              stroke: currentColor;
+            }
+          }
+
+          &:hover {
+
+
+            .dropdownIcon path {
+              stroke: currentColor;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// Logout Modal Styles
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999 !important; // High z-index with !important to ensure it stays on top
+  backdrop-filter: blur(2px);
+  isolation: isolate; // Creates a new stacking context
+
+  // Ensure all children are in the same stacking context
+  * {
+    isolation: isolate;
+  }
+}
+
+.modalContent {
+  position: relative;
+  background: var(--bg-white, #ffffff);
+  padding: 24px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 400px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  border: 1px solid var(--border-light, #E0E0E0);
+  animation: modalFadeIn 0.3s ease-out;
+  z-index: 10000 !important; // Even higher z-index for the modal content
+  transform: translateZ(0); // Force hardware acceleration
+
+  h3 {
+    margin: 0 0 16px 0;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-main, #323232);
+  }
+
+  p {
+    margin: 0 0 24px 0;
+    color: #595959;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+}
+
+.modalActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+
+  button {
+    padding: 8px 20px;
+    border-radius: 6px;
+    font-weight: 500;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+    outline: none;
+  }
+
+  .cancelButton {
+    background: #E0E0E0;
+    color: #323232;
+
+    &:hover {
+      background: #D0D0D0;
+    }
+  }
+
+  .logoutButton {
+    background: #ff4d4f;
+    color: #fff;
+
+    &:hover {
+      background: #ff7875;
+    }
+  }
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

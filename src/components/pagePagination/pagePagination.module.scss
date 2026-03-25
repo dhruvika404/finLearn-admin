@@ -1,0 +1,65 @@
+@use "../../scss/main.scss" as *;
+@use "../../scss/breakpoints/breakpoints.scss" as *;
+@use "../../scss/font/font.scss" as *;
+
+.paginationBottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  .rightalignment {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    div:last-child {
+      svg {
+        transform: rotate(180deg);
+      }
+    }
+  }
+
+  p {
+    color: #323232;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+  }
+
+
+  svg {
+    cursor: pointer;
+  }
+
+  .disabled {
+    pointer-events: none;
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  span {
+    color: #323232;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+  }
+
+  .size {
+    border-radius: 12px;
+    border: 1px solid #e0e0e0;
+    background: #323232;
+    width: 42px;
+    height: 42;
+    display: flex;
+    color: #FFF;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+}

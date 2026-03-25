@@ -1,0 +1,44 @@
+@use '../../scss/main.scss' as *;
+@use '../../scss/breakpoints/breakpoints.scss' as *;
+@use '../../scss/font/font.scss' as *;
+
+.userheader {
+    border-bottom: 1px solid #BDBDBD;
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 99;
+
+    @include respond-to("xl") {
+        padding: 12px 20px;
+    }
+
+    .title {
+        h2 {
+            color: #323232;
+            font-size: 24px;
+            font-style: normal;
+            font-weight: 600;
+            line-height: 100%;
+            text-transform: capitalize;
+            @include font-semibold;
+
+            @include respond-to("xl") {
+                font-size: 20px;
+            }
+        }
+    }
+
+    .searchwidth {
+        max-width: 650px;
+        width: 100%;
+
+        @include respond-to("xl") {
+            max-width: 450px;
+        }
+    }
+}

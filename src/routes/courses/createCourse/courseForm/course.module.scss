@@ -1,0 +1,402 @@
+@use "../../../../scss/main.scss" as *;
+@use "../../../../scss/breakpoints/breakpoints.scss" as *;
+@use "../../../../scss/font/font.scss" as *;
+
+.liveOnlineCourses {
+  .box {
+    border-radius: 24px;
+    border: 1px solid #e0e0e0;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 24px;
+    margin: 0 0 24px 0;
+  }
+
+  .box:last-child {
+    margin: 0;
+  }
+
+  .chapterGrid {
+    display: grid;
+    grid-template-columns: 1fr 130px;
+    gap: 24px;
+    padding: 0 0 24px 0;
+
+    &.chapterGridChange {
+      grid-template-columns: 1fr 215px;
+
+      .childgrid {
+        display: grid;
+        grid-template-columns: 1fr 52px;
+        gap: 24px;
+        align-items: flex-end;
+
+        .remove {
+          width: 52px;
+          height: 52px;
+          cursor: pointer;
+          border: 1px solid #66666693;
+          display: flex;
+          background: rgba(255, 255, 255, 0.05);
+          align-items: center;
+          justify-content: center;
+          border-radius: 16px;
+        }
+      }
+    }
+  }
+
+  .buttonGrid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 24px 0 0 0;
+
+    .addbutton {
+      button {
+        cursor: pointer;
+        width: 100%;
+        padding: 12px;
+        border-radius: 43.452px;
+        border: 0.869px solid var(--GOLD, #FE713E);
+        background-color: transparent;
+        justify-content: center;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        span {
+          @include font-normal;
+          font-size: 20px;
+          font-style: normal;
+          background: var(--GOLD,
+              linear-gradient(90deg,
+                #FE713E 0%,
+                #e4ab40 25.48%,
+                #fefba5 75%,
+                #bd894e 100%));
+          background-clip: text;
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          font-weight: 500;
+          line-height: normal;
+        }
+      }
+    }
+
+    button {
+      width: 100%;
+    }
+  }
+
+  input {
+    padding-left: 16px !important;
+    background: rgba(255, 255, 255, 0.05) !important;
+  }
+
+  .bottomAlignment {
+    padding: 0 0 24px 0;
+  }
+
+  .chaapterVideo {
+    span {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+  }
+
+  .uploadBox {
+    border: 1px dashed #d9d9d9;
+    border-radius: 8px;
+    padding: 16px;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+
+    &.dragOver {
+      border-color: #2575fc;
+      background-color: rgba(37, 117, 252, 0.05);
+    }
+  }
+
+  .hiddenInput {
+    display: none;
+  }
+
+  .iconCenter {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 8px;
+  }
+
+  .previewWrapper {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 8px;
+  }
+
+  .videoPreview {
+    max-height: 80px;
+    border-radius: 6px;
+  }
+
+  .fileText {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 8px;
+  }
+
+  .uploadBtn {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    color: #fff;
+    font-size: 14px;
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+  }
+
+  .errorText {
+    color: #ff4d4f !important;
+    font-size: 12px !important;
+font-family: "PPPangramSans-Medium";
+    margin-top: 4px !important;
+    display: block !important;
+  }
+
+  .chaapterVideo {
+    span {
+      display: block;
+      color: #323232;
+      font-size: 16px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: normal;
+      @include font-normal;
+      padding: 0 0 12px 0;
+    }
+
+    .uploadBox {
+      border-radius: 24px;
+      border: 1px dashed #858585;
+      padding: 37px 20px;
+      cursor: pointer;
+
+      .iconCenter {
+        display: flex;
+        justify-content: center;
+        padding: 0 0 12px 0;
+      }
+
+      p {
+        color: #b6b6b6;
+        font-size: 18px;
+        text-align: center;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+        @include font-normal;
+      }
+    }
+  }
+
+  .twoCol {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    padding: 0 0 24px 0;
+  }
+
+  .threeCol {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    padding: 0 0 24px 0;
+  }
+
+  .instructorField {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    .label {
+      color: #323232;
+      font-size: 16px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: normal;
+      @include font-normal;
+    }
+
+    .select {
+      padding: 16px;
+      border-radius: 16px;
+      border: 1px solid #e0e0e0;
+      background: rgba(255, 255, 255, 0.05);
+      color: #323232;
+      font-size: 16px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: normal;
+      @include font-normal;
+      outline: none;
+      transition: border-color 0.2s ease;
+
+      &:focus {
+        border-color: var(--GOLD, #FE713E);
+      }
+
+      option {
+        background: #1a1a1a;
+        color: #323232;
+      }
+    }
+  }
+
+  .languageField {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    .label {
+      color: #323232;
+      font-size: 16px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: normal;
+      @include font-normal;
+    }
+
+    .select {
+      padding: 16px;
+      border-radius: 16px;
+      border: 1px solid #e0e0e0;
+      background: rgba(255, 255, 255, 0.05);
+      color: #323232;
+      font-size: 16px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: normal;
+      @include font-normal;
+      outline: none;
+      transition: border-color 0.2s ease;
+
+      &:focus {
+        border-color: var(--GOLD, #FE713E);
+      }
+
+      option {
+        background: #1a1a1a;
+        color: #323232;
+      }
+    }
+  }
+
+  .levelField {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    .label {
+      color: #323232;
+      font-size: 16px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: normal;
+      @include font-normal;
+    }
+
+    .select {
+      padding: 16px;
+      border-radius: 16px;
+      border: 1px solid #e0e0e0;
+      background: rgba(255, 255, 255, 0.05);
+      color: #323232;
+      font-size: 16px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: normal;
+      @include font-normal;
+      outline: none;
+      transition: border-color 0.2s ease;
+
+      &:focus {
+        border-color: var(--GOLD, #FE713E);
+      }
+
+      option {
+        background: #1a1a1a;
+        color: #323232;
+      }
+    }
+  }
+
+  .priceField {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    .checkboxAlignment {
+      padding: 0 0 12px 0;
+    }
+
+    .checkboxContainer {
+      display: flex;
+      align-items: center;
+      position: relative;
+      padding-left: 35px;
+      cursor: pointer;
+      font-size: 16px;
+      user-select: none;
+      color: #323232;
+      @include font-normal;
+
+      input {
+        position: absolute;
+        opacity: 0;
+        cursor: pointer;
+        height: 0;
+        width: 0;
+
+        &:checked~.checkmark {
+          background-color: var(--GOLD, #FE713E);
+          border-color: var(--GOLD, #FE713E);
+
+          &:after {
+            display: block;
+          }
+        }
+      }
+
+      .checkmark {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 22px;
+        width: 22px;
+        background-color: rgba(255, 255, 255, 0.05);
+        border: 1.5px solid #666;
+        border-radius: 6px;
+        transition: all 0.2s ease;
+
+        &:after {
+          content: "";
+          position: absolute;
+          display: none;
+          left: 7px;
+          top: 3px;
+          width: 6px;
+          height: 11px;
+          border: solid #000;
+          border-width: 0 2.5px 2.5px 0;
+          transform: rotate(45deg);
+        }
+      }
+
+      &:hover input~.checkmark {
+        border-color: var(--GOLD, #FE713E);
+      }
+    }
+  }
+}

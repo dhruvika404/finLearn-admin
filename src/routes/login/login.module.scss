@@ -1,0 +1,195 @@
+@use "../../scss/main.scss" as *;
+@use "../../scss/breakpoints/breakpoints.scss" as *;
+@use "../../scss/font/font.scss" as *;
+
+.loginpageWrapper {
+  background-image: url('/assets/images/auth-banner.png');
+  min-height: 100dvh;
+  padding: 40px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-attachment: fixed;
+
+  .loginbox {
+    max-width: 511px;
+    border-radius: 24px;
+    border: 1px solid #BDBDBD;
+    background: #FFF;
+    backdrop-filter: blur(5px);
+    padding: 40px;
+    width: 100%;
+  }
+
+  .bottomSpacing {
+    padding: 0 0 24px 0;
+  }
+
+  .loginButton {
+    width: 100%;
+    padding: 24px 0 0 0;
+
+    button {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 20px;
+      color: #FFF;
+      box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.50);
+      font-size: 16px;
+      justify-content: center;
+      font-family: var(--inter-tight);
+      font-style: normal;
+      font-weight: 500;
+      cursor: pointer;
+      line-height: normal;
+      border-radius: 7px;
+      text-shadow: 0 1px 1px rgba(0, 0, 0, 0.45);
+      background: #FE713E;
+      border: none;
+      width: 100%;
+
+      span {
+        color: #fff;
+      }
+
+      &:hover {
+        &::after {
+          height: 16px;
+        }
+      }
+
+      span,
+      img {
+        display: block;
+        z-index: 9;
+        position: relative;
+      }
+
+      &::after {
+        background-color: #FFF;
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 55px;
+        height: 10px;
+        content: '';
+        filter: blur(12px);
+        transition: .3s ease-in-out;
+      }
+
+
+
+      &::before {
+        position: absolute;
+        width: calc(100% + 0px);
+        height: calc(100% + 4px);
+        content: '';
+        position: absolute;
+        top: -1px;
+        left: -1px;
+        z-index: -1;
+        border-radius: 8px;
+        border: 1px solid #BE3200;
+        background: #DD4D19;
+      }
+    }
+
+  }
+
+  .checkboxText {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    label {
+      color: #323232;
+      font-size: 16px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: normal;
+    }
+
+    input[type="checkbox"] {
+      -webkit-appearance: none;
+      appearance: none;
+      border-radius: 4px;
+      border: 1px solid #BDBDBD;
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      padding: 0;
+      cursor: pointer;
+      position: relative;
+      background-color: #fff;
+      transition: 0.2s all ease-in-out;
+
+      &:checked {
+        background-color: #FE713E;
+        border-color: #FE713E;
+      }
+
+      &:checked::after {
+        content: '';
+        position: absolute;
+        top: 1px;
+        left: 4px;
+        width: 4px;
+        height: 8px;
+        border: solid white;
+        border-width: 0 2px 2px 0;
+        transform: rotate(45deg);
+      }
+    }
+  }
+
+  .contnet {
+    padding: 0 0 24px 0;
+
+    h1 {
+      color: #323232;
+      font-size: 30px;
+      font-style: normal;
+      font-weight: 700;
+      line-height: normal;
+      margin: 0 0 0 0;
+      @include font-bold;
+    }
+  }
+
+  .passwordInputWrapper {
+    position: relative;
+    width: 100%;
+
+    .eyeButton {
+      position: absolute;
+      right: 16px;
+      top: 50px; // Center of the 52px input below the 24px label
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      z-index: 10;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.6;
+      transition: opacity 0.2s;
+
+      &:hover {
+        opacity: 1;
+      }
+
+      img {
+        display: block;
+      }
+    }
+
+    .passwordInput {
+      padding-right: 50px !important;
+    }
+  }
+}

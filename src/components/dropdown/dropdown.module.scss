@@ -1,0 +1,112 @@
+.dropdown {
+  position: relative;
+  display: inline-block;
+
+  .dropdownToggle {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+
+    &:hover {
+      background-color: rgba(0, 0, 0, 0.05);
+    }
+
+    .dots {
+      display: block;
+      width: 4px;
+      height: 4px;
+      background-color: #666;
+      border-radius: 50%;
+      margin: 1px 0;
+    }
+  }
+
+  .darkdropdownToggle {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    background-color: #f0f0f0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+
+    &:hover {
+      background-color: #e0e0e0;
+    }
+
+    .dots {
+      display: block;
+      width: 4px;
+      height: 4px;
+      background-color: #666;
+      border-radius: 50%;
+      margin: 1px 0;
+    }
+  }
+
+  .dropdownMenu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    min-width: 108px;
+    z-index: 1000;
+
+    border: 1px solid #eaeaea;
+  }
+
+  .dropdownItem {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 13px 16px;
+    background: none;
+    border: none;
+    color: #333333;
+    font-size: 16px;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.2s;
+
+    &:hover {
+      background-color: rgba(254, 113, 62, 0.1);
+    }
+
+    img {
+      filter: brightness(0.5);
+    }
+
+    .icon {
+      margin-right: 12px;
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    &.delete {
+      color: #ff4d4f;
+
+      &:hover {
+        color: #ff7875;
+        background-color: #fff1f0;
+      }
+    }
+  }
+}

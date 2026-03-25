@@ -1,0 +1,58 @@
+@use "../../../scss/main.scss" as *;
+@use "../../../scss/breakpoints/breakpoints.scss" as *;
+@use "../../../scss/font/font.scss" as *;
+
+.monthlyBreakdown {
+  padding: 32px 0 0 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+
+  .title {
+    h2 {
+      font-size: 24px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: normal;
+      text-transform: uppercase;
+      @include font-semibold;
+      @include gradient-text;
+    }
+  }
+
+  .dashboardContainer {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding-top: 16px;
+  }
+
+  .chartRow {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+    gap: 24px;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .chartColumn {
+    width: 100%;
+  }
+
+  @media (max-width: 1200px) {
+    .chartRow {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .dashboardContainer {
+      padding: 16px;
+    }
+
+    .chartRow {
+      gap: 16px;
+    }
+  }
+}

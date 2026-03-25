@@ -1,0 +1,124 @@
+@use "../../scss/main.scss" as *;
+@use "../../scss/breakpoints/breakpoints.scss" as *;
+@use "../../scss/font/font.scss" as *;
+
+.contact {
+  padding: 24px;
+}
+
+.courseSalesAlignment {
+
+  .tableUi {
+    border: none;
+    border-radius: 12px;
+    height: calc(100dvh - 255px);
+    margin: 0 0 24px 0;
+    overflow: auto;
+
+    @include respond-to("xl") {
+      height: calc(100dvh - 204px);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+
+      tbody {
+        tr:last-child {
+          td {
+            border-bottom: none;
+          }
+        }
+
+        tr {
+          td {
+            border-bottom: 1px solid #e5e5e5;
+            padding: 16px 14px;
+            font-size: 15px;
+            font-style: normal;
+            text-align: left;
+            font-weight: 500;
+            line-height: normal;
+            @include font-medium;
+            color: #333333;
+
+            .green {
+              color: #28a745;
+            }
+
+            svg {
+              cursor: pointer;
+              background: transparent !important;
+              border: none !important;
+              box-shadow: none !important;
+              filter: none !important;
+              -webkit-filter: none !important;
+            }
+
+            button {
+              background: transparent !important;
+              border: none !important;
+              box-shadow: none !important;
+              filter: none !important;
+              -webkit-filter: none !important;
+              padding: 0;
+              margin: 0;
+              min-width: auto;
+
+              &:hover,
+              &:focus,
+              &:active {
+                background: transparent !important;
+                box-shadow: none !important;
+                filter: none !important;
+                -webkit-filter: none !important;
+                transform: none !important;
+              }
+
+              svg {
+                filter: none !important;
+                -webkit-filter: none !important;
+              }
+            }
+          }
+        }
+      }
+
+      thead {
+        position: sticky;
+        top: 0;
+        z-index: 9;
+
+        tr {
+          th:first-child {
+            border-top-left-radius: 12px;
+            border-bottom-left-radius: 12px;
+            border-left: 1px solid #dcdcdc;
+          }
+
+          th:last-child {
+            border-top-right-radius: 12px;
+            border-bottom-right-radius: 12px;
+            border-right: 1px solid #dcdcdc;
+          }
+
+          th {
+            background-color: #F3EEEF;
+            padding: 18px 20px;
+            font-size: 15px;
+            font-style: normal;
+            white-space: nowrap;
+            text-align: left;
+            font-weight: 500;
+            line-height: normal;
+            border-top: 1px solid #dcdcdc;
+            border-bottom: 1px solid #dcdcdc;
+            @include font-medium;
+            color: #4b4b4b;
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,128 @@
+@use "../../scss/main.scss" as *;
+@use "../../scss/breakpoints/breakpoints.scss" as *;
+@use "../../scss/font/font.scss" as *;
+
+.userHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0 16px 0;
+  margin-bottom: 24px;
+  border-bottom: 1px solid #E0E0E0;
+
+  .rightContent {
+    max-width: 700px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 16px;
+
+    &:has(button):has(input) {
+      width: 100% !important;
+    }
+
+    &:has(input):not(:has(button)) {
+      width: 100% !important;
+    }
+
+    &:has(button):not(:has(input)) {
+      grid-template-columns: 1fr auto;
+    }
+
+    @include respond-to("xl") {
+      max-width: 600px;
+    }
+
+    @include respond-to("xl") {
+      max-width: 600px;
+    }
+
+    button {
+      width: 100%;
+    }
+
+    input {
+      width: 100%;
+      border-radius: 293.919px;
+      border: 0.588px solid #BDBDBD;
+      background: #FFF;
+      padding: 0 20px;
+      height: 43px;
+      color: #323232;
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: normal;
+      outline: none;
+
+      &::-webkit-search-cancel-button {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 24px;
+        height: 24px;
+        background-image: url("/assets/icons/close.svg");
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: contain;
+        cursor: pointer;
+        opacity: 0.8;
+        transition: opacity 0.2s;
+
+        &:hover {
+          opacity: 1;
+        }
+      }
+
+      &::-moz-search-cancel-button {
+        // width: 16px;
+        // height: 16px;
+        // background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23f9f490'%3e%3cpath d='m.235.867 8.832 8.832-8.832 8.832a.5.5 0 0 0 .707.707L9.802 10.4l8.832 8.832a.5.5 0 0 0 .707-.707L10.509 9.698l8.832-8.832a.5.5 0 0 0-.707-.707L9.802 9.491.97.16a.5.5 0 0 0-.707.707z'/%3e%3c/svg%3e");
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: contain;
+        cursor: pointer;
+        opacity: 0.8;
+        transition: opacity 0.2s;
+
+        &:hover {
+          opacity: 1;
+        }
+      }
+    }
+
+    ::placeholder {
+      color: #7D7D7D;
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: normal;
+    }
+  }
+
+  .leftContent {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+
+    @include respond-to("xl") {
+      gap: 24x;
+    }
+
+    p {
+      color: #595959;
+      font-size: 16px;
+      font-style: normal;
+      font-weight: 500;
+      line-height: normal;
+    }
+
+    h2 {
+      color: #252525;
+      font-size: 24px;
+      margin: 0 0 5px 0;
+      font-style: normal;
+      font-weight: 600;
+      line-height: 100%;
+      @include font-semibold;
+    }
+  }
+}
